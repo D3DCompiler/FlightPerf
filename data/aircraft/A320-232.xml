@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Airbus A320-232  (IAE V2527-A5)
+  数据来源:Airbus 公开技术数据、EASA 型号合格证数据单、公开性能图表
+  用途:飞行模拟性能估算。非运行依据。
+-->
+<Aircraft ident="A320-232" name="Airbus A320-232" manufacturer="Airbus" icao="A320"
+          category="窄体干线" family="Airbus A320" engine="IAE V2527-A5" engines="2"
+          dataSource="EASA TCDS EASA.A.064 Iss.12 + Airbus ACAP A320 (2022-03)">
+  <Mass oew="42600" mtow="78000" mlw="66000" mzfw="62500" maxFuel="19367" fuelDensity="0.8" />
+  <Cg macM="4.1935" tailArmM="14.568" refPercent="25" note="macM/tailArmM 取自 X-Plane 高保真机模(ToLiss / FlightFactor 等)的 .acf 气动几何:按分段梯形面元算 MAC 与气动中心,力臂 = 平尾气动中心 − 机翼气动中心。A320 系列 MAC 另与 EASA TCDS 4.1935 m 交叉校验,偏差 0.25%。非厂商 AFM 数据。" />
+  <Geometry wingArea="122.6" wingSpan="34.1" />
+  <Aero cd0Clean="0.019446" oswaldE="0.85" clMaxClean="1.52" clMaxCruise="0.65" />
+  <Engine thrustSLS="117900" lapseSlope="0.55" flatRatingC="30" hotDaySlope="0.01"
+          bleedPenaltyPct="0.03" antiIcePenaltyPct="0.010" apuBleedPenaltyPct="0.010" minThrustFraction="0.75" maxFlexTempC="65" />
+  <Autobrakes>
+    <Autobrake name="OFF" decel="0" />
+    <Autobrake name="LO" decel="1.7" />
+    <Autobrake name="MED" decel="2.5" />
+    <Autobrake name="MAX" decel="3.2" />
+  </Autobrakes>
+  <Reverse fullKt="80" zeroKt="40" />
+  <Limits vmo="350" mmo="0.82" vmcg="108" vmca="112" maxBrakeEnergyJ="2.55e8" maxAltFt="39800" maxCrosswind="35" />
+
+  <Takeoff rotationTime="3.0" vlofOverVr="1.05" groundRollFactor="1.3240" airDistanceFactor="1.3240"
+           spoolDownTime="2.0" brakeMuDry="0.40" brakeMuWet="0.25" brakeMuContaminated="0.12"
+           v1MarginOverVmcg="1.0">
+    <Flaps name="CONF 1+F" clMax="2.08" cd0="0.0475" clGround="0.35" oswaldE="0.78" vfe="215" default="true" note="默认起飞构型" />
+    <Flaps name="CONF 2" clMax="2.22" cd0="0.057" clGround="0.45" oswaldE="0.76" vfe="200" />
+    <Flaps name="CONF 3" clMax="2.4" cd0="0.07" clGround="0.52" oswaldE="0.74" vfe="185" />
+  </Takeoff>
+
+  <Landing vrefOverVsr="1.23" airDistanceFactor="1.00" groundRollFactor="1.3027"
+           touchdownOverVref="0.99" brakeTransition="2.0" spoilerLiftDump="0.85">
+    <Flaps name="CONF 3" clMax="2.4" cd0="0.085" clGround="0.52" oswaldE="0.74" vfe="185" />
+    <Flaps name="CONF FULL" clMax="2.6" cd0="0.105" clGround="0.58" oswaldE="0.72" vfe="177" default="true" note="默认着陆构型" />
+  </Landing>
+
+  <Cruise mach="0.78" initialAltFt="35000" maxAltFt="39800" cd0Factor="1.10" sfc="0.062"
+          climbRocSL="2800" climbRocRefWeight="65500" climbCeilingFt="42000" climbRocExp="0.74" holdIas="220" climbIas="290" climbMach="0.78" climbThrustFactor="0.86" climbSfcFactor="1.06"
+          descentIas="290" descentMach="0.78" descentRate="2200" descentFuelFlow="1100"
+          holdFuelFlow="0" holdAltFt="1500" taxiFuelFlow="700" apuFuelFlow="110"
+          approachFuel="180" takeoffFuel="120" />
+  <Notes>双发窄体干线客机。同一机身提供 CFM56 与 IAE V2500 两种发动机。数据为公开资料工程近似。</Notes>
+</Aircraft>

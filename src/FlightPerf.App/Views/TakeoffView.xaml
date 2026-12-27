@@ -1,0 +1,321 @@
+<UserControl x:Class="FlightPerf.App.Views.TakeoffView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+  <UserControl.Resources>
+    <Style x:Key="InLabel" TargetType="TextBlock" BasedOn="{StaticResource Label}">
+      <Setter Property="Width" Value="118" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="InUnit" TargetType="TextBlock" BasedOn="{StaticResource Unit}">
+      <Setter Property="Width" Value="40" />
+      <Setter Property="TextAlignment" Value="Left" />
+    </Style>
+    <DataTemplate x:Key="KvTemplate">
+      <Grid Margin="0,2,0,2">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0">
+          <TextBlock Text="{Binding K}" Foreground="{StaticResource FgText}" FontSize="12" />
+          <TextBlock Text="{Binding Hint}" Style="{StaticResource SubTitle}" FontSize="10.5" />
+        </StackPanel>
+        <TextBlock Grid.Column="1" Text="{Binding V}" Style="{StaticResource Value}"
+                   Margin="10,0,0,0" MinWidth="72" />
+      </Grid>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <Grid Margin="14">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="392" />
+      <ColumnDefinition Width="14" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <!-- ==================== 左:输入 ==================== -->
+    <Border Grid.Column="0" Style="{StaticResource Card}">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top">
+          <TextBlock Text="起飞输入" Style="{StaticResource SectionTitle}" />
+          <TextBlock Text="{Binding AircraftName}" Style="{StaticResource SubTitle}" Margin="0,0,0,8" />
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,10,0,0">
+          <Button Content="重新计算" Style="{StaticResource PrimaryButton}" Click="Recalc_Click" />
+          <Button Content="导出报告" Margin="8,0,0,0" Click="Export_Click" />
+        </StackPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+          <StackPanel>
+            <TextBlock Text="机型与重量" Style="{StaticResource SectionTitle}" />
+            <DockPanel Margin="0,3">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="起飞襟翼构型" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="" />
+              <ComboBox ItemsSource="{Binding FlapNames}" SelectedItem="{Binding FlapName, Mode=TwoWay}" />
+            </DockPanel>
+            <TextBlock Text="{Binding FlapInfo}" Style="{StaticResource SubTitle}" Margin="118,0,0,6" />
+
+            <DockPanel Margin="0,3">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="起飞重量" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="{Binding MassLabel}" />
+              <TextBox Text="{Binding WeightKg, Converter={StaticResource Num}, ConverterParameter=0, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+
+            <DockPanel Margin="0,3">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="重心位置" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="%MAC" />
+              <TextBox Text="{Binding CgPercentMac, Converter={StaticResource Num}, ConverterParameter=1, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <TextBlock Text="{Binding CgHint}" Style="{StaticResource SubTitle}" Margin="118,0,0,4"
+                       TextWrapping="Wrap" />
+
+            <Border Style="{StaticResource HLine}" />
+            <TextBlock Text="机场与气象" Style="{StaticResource SectionTitle}" />
+
+            <DockPanel Margin="0,3">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="机场标高" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="{Binding AltLabel}" />
+              <TextBox Text="{Binding ElevM, Converter={StaticResource Num}, ConverterParameter=0, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <DockPanel Margin="0,3">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="修正海压 QNH" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="{Binding PressLabel}" />
+              <TextBox Text="{Binding QnhHpa, Converter={StaticResource Num}, ConverterParameter=2, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <DockPanel Margin="0,3">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="外界温度 OAT" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="{Binding TempLabel}" />
+              <TextBox Text="{Binding OatC, Converter={StaticResource Num}, ConverterParameter=1, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <DockPanel Margin="0,3">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="风输入方式" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="" />
+              <ComboBox ItemsSource="{Binding WindModes}" SelectedIndex="{Binding WindModeIndex, Mode=TwoWay}" />
+            </DockPanel>
+
+            <DockPanel Margin="0,3" Visibility="{Binding IsAutoWind, Converter={StaticResource BoolToVis}}">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="跑道磁航向" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="°" />
+              <TextBox Text="{Binding RunwayHeading, Converter={StaticResource Num}, ConverterParameter=0, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <DockPanel Margin="0,3" Visibility="{Binding IsAutoWind, Converter={StaticResource BoolToVis}}">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="风向(磁)" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="°" />
+              <TextBox Text="{Binding WindDirection, Converter={StaticResource Num}, ConverterParameter=0, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <DockPanel Margin="0,3" Visibility="{Binding IsAutoWind, Converter={StaticResource BoolToVis}}">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="风速" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="{Binding SpeedLabel}" />
+              <TextBox Text="{Binding WindSpeed, Converter={StaticResource Num}, ConverterParameter=0, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <TextBlock Style="{StaticResource SubTitle}" Margin="118,0,0,4" TextWrapping="Wrap"
+                       Visibility="{Binding IsAutoWind, Converter={StaticResource BoolToVis}}"
+                       Text="风向填风“来自”的方位,与跑道航向同为磁方位" />
+
+            <DockPanel Margin="0,3">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="顶风分量" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="{Binding SpeedLabel}" />
+              <TextBox IsReadOnly="{Binding ComponentsReadOnly}"
+                       Text="{Binding Headwind, Converter={StaticResource Num}, ConverterParameter=1, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <DockPanel Margin="0,3">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="尾风分量" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="{Binding SpeedLabel}" />
+              <TextBox IsReadOnly="{Binding ComponentsReadOnly}"
+                       Text="{Binding Tailwind, Converter={StaticResource Num}, ConverterParameter=1, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <DockPanel Margin="0,3" Visibility="{Binding IsAutoWind, Converter={StaticResource BoolToVis}}">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="侧风分量" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="" />
+              <TextBox IsReadOnly="True" Text="{Binding CrosswindText, Mode=OneWay}" />
+            </DockPanel>
+            <TextBlock Text="{Binding WindSummary}" Style="{StaticResource SubTitle}"
+                       Margin="118,2,0,0" TextWrapping="Wrap"
+                       Visibility="{Binding IsAutoWind, Converter={StaticResource BoolToVis}}" />
+            <TextBlock Text="{Binding WindAngleText}" Style="{StaticResource SubTitle}"
+                       Margin="118,0,0,6" TextWrapping="Wrap"
+                       Visibility="{Binding IsAutoWind, Converter={StaticResource BoolToVis}}" />
+
+            <Border Style="{StaticResource HLine}" />
+            <TextBlock Text="跑道" Style="{StaticResource SectionTitle}" />
+
+            <DockPanel Margin="0,3">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="跑道长度 TORA" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="{Binding LenLabel}" />
+              <TextBox Text="{Binding Runway, Converter={StaticResource Num}, ConverterParameter=0, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <DockPanel Margin="0,3">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="可用起飞距离 TODA" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="{Binding LenLabel}" />
+              <TextBox Text="{Binding Toda, Converter={StaticResource Num}, ConverterParameter=0, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <DockPanel Margin="0,3">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="可用加速停止距离 ASDA" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="{Binding LenLabel}" />
+              <TextBox Text="{Binding Asda, Converter={StaticResource Num}, ConverterParameter=0, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <TextBlock Style="{StaticResource SubTitle}" Margin="118,0,0,4" TextWrapping="Wrap"
+                       Text="按航图公布的四个距离填写。绝大多数跑道 TODA = ASDA = TORA,只改跑道长度即可自动跟随。" />
+            <DockPanel Margin="0,3">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="净空道(推算)" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="{Binding LenLabel}" />
+              <TextBox IsReadOnly="True" Text="{Binding ClearwayText, Mode=OneWay}" />
+            </DockPanel>
+            <DockPanel Margin="0,3">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="停止道(推算)" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="{Binding LenLabel}" />
+              <TextBox IsReadOnly="True" Text="{Binding StopwayText, Mode=OneWay}" />
+            </DockPanel>
+            <TextBlock Style="{StaticResource SubTitle}" Margin="118,0,0,4" TextWrapping="Wrap"
+                       Foreground="{StaticResource Warn}"
+                       Visibility="{Binding HasRunwayDistanceWarning, Converter={StaticResource BoolToVis}}"
+                       Text="TODA 或 ASDA 小于跑道长度,已按等于 TORA 处理" />
+            <DockPanel Margin="0,3">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="跑道坡度" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="%" />
+              <TextBox Text="{Binding Slope, Converter={StaticResource Num}, ConverterParameter=1, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <DockPanel Margin="0,3">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="道面状态" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="" />
+              <ComboBox ItemsSource="{Binding Conditions}" SelectedIndex="{Binding ConditionIndex, Mode=TwoWay}" />
+            </DockPanel>
+            <DockPanel Margin="0,3">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="障碍物高度" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="{Binding LenLabel}" />
+              <TextBox Text="{Binding Obstacle, Converter={StaticResource Num}, ConverterParameter=0, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+
+            <Border Style="{StaticResource HLine}" />
+            <TextBlock Text="起飞推力" Style="{StaticResource SectionTitle}" />
+
+            <DockPanel Margin="0,3">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="推力模式" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="" />
+              <ComboBox ItemsSource="{Binding ThrustModes}" SelectedIndex="{Binding ThrustModeIndex, Mode=TwoWay}" />
+            </DockPanel>
+            <DockPanel Margin="0,3" Visibility="{Binding IsFlexTempEditable, Converter={StaticResource BoolToVis}}">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="灵活温度" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="{Binding FlexTempLabel}" />
+              <TextBox Text="{Binding FlexTempC, Converter={StaticResource Num}, ConverterParameter=0, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <TextBlock Style="{StaticResource SubTitle}" Margin="118,0,0,4" TextWrapping="Wrap"
+                       Visibility="{Binding IsFlexMode, Converter={StaticResource BoolToVis}}"
+                       Text="假定温度高于外界温度才产生推力削减;自动模式在跑道、爬升、VMCG 与最小推力限制内求解最高温度" />
+
+            <TextBlock Text="中止起飞刹车" Style="{StaticResource SectionTitle}" />
+            <DockPanel Margin="0,3">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="刹车方式" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="" />
+              <ComboBox ItemsSource="{Binding StopBrakeModes}" SelectedIndex="{Binding StopBrakeIndex, Mode=TwoWay}" />
+            </DockPanel>
+            <DockPanel Margin="0,3" Visibility="{Binding IsReducedStopBrake, Converter={StaticResource BoolToVis}}">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="目标减速率" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="m/s²" />
+              <TextBox Text="{Binding StopBrakeDecel, Converter={StaticResource Num}, ConverterParameter=1, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <TextBlock Style="{StaticResource SubTitle}" Margin="118,0,0,4" TextWrapping="Wrap"
+                       Text="{Binding StopBrakeHint}" />
+
+            <Border Style="{StaticResource HLine}" />
+            <TextBlock Text="运行条件(可选)" Style="{StaticResource SectionTitle}" />
+
+            <DockPanel Margin="0,3">
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource InLabel}" Text="减推力" />
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource InUnit}" Text="%" />
+              <TextBox Text="{Binding DeratePct, Converter={StaticResource Num}, ConverterParameter=0, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <CheckBox Content="空调引气开启" IsChecked="{Binding BleedOn, Mode=TwoWay}" />
+            <CheckBox Content="发动机防冰开启" IsChecked="{Binding AntiIceOn, Mode=TwoWay}" />
+            <CheckBox Content="APU 引气" IsChecked="{Binding ApuBleed, Mode=TwoWay}" />
+            <CheckBox Content="加速停止计入反推" IsChecked="{Binding IncludeReverse, Mode=TwoWay}" />
+          </StackPanel>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+
+    <!-- ==================== 右:结果 ==================== -->
+    <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+      <StackPanel>
+
+        <!-- 三大速度 -->
+        <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="1.2*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+              <TextBlock Text="{Binding V1Text}" Style="{StaticResource SpeedBig}" Foreground="{StaticResource V1Color}" />
+              <TextBlock Text="V1 决断速度" Style="{StaticResource SpeedCap}" />
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+              <TextBlock Text="{Binding VrText}" Style="{StaticResource SpeedBig}" Foreground="{StaticResource VrColor}" />
+              <TextBlock Text="VR 抬前轮速度" Style="{StaticResource SpeedCap}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+              <TextBlock Text="{Binding V2Text}" Style="{StaticResource SpeedBig}" Foreground="{StaticResource V2Color}" />
+              <TextBlock Text="V2 安全起飞速度" Style="{StaticResource SpeedCap}" />
+            </StackPanel>
+            <StackPanel Grid.Column="3" VerticalAlignment="Center" Margin="16,0,0,0">
+              <TextBlock Text="{Binding LimitText}" Foreground="{Binding StatusBrush}"
+                         FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding ThrustText}" Style="{StaticResource SubTitle}"
+                         Margin="0,6,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <!-- 警告 -->
+        <Border Style="{StaticResource Card}" Margin="0,0,0,12"
+                Background="#3A2A16" BorderBrush="#8A6A2A"
+                Visibility="{Binding HasWarning, Converter={StaticResource BoolToVis}}">
+          <StackPanel>
+            <TextBlock Text="提示" Foreground="{StaticResource Warn}" FontWeight="SemiBold" Margin="0,0,0,4" />
+            <TextBlock Text="{Binding WarningText}" Foreground="#F5D9A0" TextWrapping="Wrap" FontSize="12" />
+          </StackPanel>
+        </Border>
+
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="12" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+
+          <StackPanel Grid.Column="0">
+            <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+              <StackPanel>
+                <TextBlock Text="速度明细" Style="{StaticResource SectionTitle}" />
+                <ItemsControl ItemsSource="{Binding SpeedRows}" ItemTemplate="{StaticResource KvTemplate}" />
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}">
+              <StackPanel>
+                <TextBlock Text="爬升与限制" Style="{StaticResource SectionTitle}" />
+                <ItemsControl ItemsSource="{Binding ClimbRows}" ItemTemplate="{StaticResource KvTemplate}" />
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+              <StackPanel>
+                <TextBlock Text="推力与灵活温度" Style="{StaticResource SectionTitle}" />
+                <ItemsControl ItemsSource="{Binding ThrustRows}" ItemTemplate="{StaticResource KvTemplate}" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+          <Border Grid.Column="2" Style="{StaticResource Card}">
+            <StackPanel>
+              <TextBlock Text="距离明细" Style="{StaticResource SectionTitle}" />
+              <ItemsControl ItemsSource="{Binding DistanceRows}" ItemTemplate="{StaticResource KvTemplate}" />
+            </StackPanel>
+          </Border>
+        </Grid>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

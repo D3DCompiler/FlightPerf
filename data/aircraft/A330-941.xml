@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Airbus A330-941  (Trent 7000-72)
+  数据来源:Airbus 公开技术数据、EASA 型号合格证数据单、公开性能图表
+  用途:飞行模拟性能估算。非运行依据。
+-->
+<Aircraft ident="A330-941" name="Airbus A330-941" manufacturer="Airbus" icao="A339"
+          category="宽体干线" family="Airbus A330-900" engine="Trent 7000-72" engines="2"
+          dataSource="Airbus ACAP A330 (2022) 重量变体表 + 燃油表">
+  <Mass oew="124500" mtow="251000" mlw="191000" mzfw="181000" maxFuel="109185" fuelDensity="0.785" />
+  <Cg macM="7.2617" tailArmM="28.966" refPercent="25" note="macM/tailArmM 取自 X-Plane 高保真机模(ToLiss / FlightFactor 等)的 .acf 气动几何:按分段梯形面元算 MAC 与气动中心,力臂 = 平尾气动中心 − 机翼气动中心。A320 系列 MAC 另与 EASA TCDS 4.1935 m 交叉校验,偏差 0.25%。非厂商 AFM 数据。" />
+  <Geometry wingArea="361.6" wingSpan="64" />
+  <Aero cd0Clean="0.013493" oswaldE="0.86" clMaxClean="1.52" clMaxCruise="0.68" />
+  <Engine thrustSLS="324000" lapseSlope="0.52" flatRatingC="32" hotDaySlope="0.009"
+          bleedPenaltyPct="0.028" antiIcePenaltyPct="0.010" apuBleedPenaltyPct="0.010" minThrustFraction="0.75" maxFlexTempC="65" />
+  <Autobrakes>
+    <Autobrake name="OFF" decel="0" />
+    <Autobrake name="LO" decel="1.7" />
+    <Autobrake name="MED" decel="2.5" />
+    <Autobrake name="MAX" decel="3.2" />
+  </Autobrakes>
+  <Reverse fullKt="80" zeroKt="40" />
+  <Limits vmo="340" mmo="0.86" vmcg="112" vmca="116" maxBrakeEnergyJ="1.05e9" maxAltFt="41100" maxCrosswind="35" />
+
+  <Takeoff rotationTime="3.0" vlofOverVr="1.05" groundRollFactor="1.3979" airDistanceFactor="1.3979"
+           spoolDownTime="2.0" brakeMuDry="0.40" brakeMuWet="0.25" brakeMuContaminated="0.12"
+           v1MarginOverVmcg="1.0">
+    <Flaps name="CONF 1+F" clMax="2.05" cd0="0.045" clGround="0.34" oswaldE="0.78" vfe="235" default="true" note="默认起飞构型" />
+    <Flaps name="CONF 2" clMax="2.2" cd0="0.0545" clGround="0.44" oswaldE="0.76" vfe="215" />
+    <Flaps name="CONF 3" clMax="2.35" cd0="0.066" clGround="0.51" oswaldE="0.74" vfe="195" />
+  </Takeoff>
+
+  <Landing vrefOverVsr="1.23" airDistanceFactor="1.00" groundRollFactor="1.6862"
+           touchdownOverVref="0.99" brakeTransition="2.0" spoilerLiftDump="0.85">
+    <Flaps name="CONF 3" clMax="2.3" cd0="0.083" clGround="0.51" oswaldE="0.74" vfe="195" />
+    <Flaps name="CONF FULL" clMax="2.45" cd0="0.102" clGround="0.57" oswaldE="0.72" vfe="180" default="true" note="默认着陆构型" />
+  </Landing>
+
+  <Cruise mach="0.82" initialAltFt="35000" maxAltFt="41100" cd0Factor="1.10" sfc="0.0545"
+          climbRocSL="2400" climbRocRefWeight="190000" climbCeilingFt="43000" climbRocExp="0.78" holdIas="230" climbIas="300" climbMach="0.8" climbThrustFactor="0.86" climbSfcFactor="1.06"
+          descentIas="300" descentMach="0.8" descentRate="2300" descentFuelFlow="2300"
+          holdFuelFlow="0" holdAltFt="1500" taxiFuelFlow="1200" apuFuelFlow="230"
+          approachFuel="350" takeoffFuel="265" />
+  <Notes>A330 新一代改进型(A330neo),配 Trent 7000 发动机与新机翼。数据为公开资料工程近似。</Notes>
+</Aircraft>

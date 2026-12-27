@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Airbus A380-800  (Rolls-Royce Trent 970)
+  数据来源:Airbus 公开技术数据、EASA TCDS、公开性能图表
+  四发机型:审定要求 V2 >= 1.10 VSR;双层客舱,全经济布局可载 850 人以上
+-->
+<Aircraft ident="A380-800" name="Airbus A380-800" manufacturer="Airbus" icao="A388"
+          category="宽体干线(四发)" family="Airbus A380" engine="Trent 970" engines="4"
+          dataSource="Airbus 公开技术数据(尚未按原始文件核对)">
+  <Mass oew="276800" mtow="575000" mlw="394000" mzfw="366000" maxFuel="250000" fuelDensity="0.803" />
+  <Cg macM="12.156" tailArmM="36.36" refPercent="25" note="macM: A320 系列取自 EASA TCDS; 其余按梯形机翼推导。tailArmM 为工程估算(0.50 x 机身长度),官方公开文件未给出。" />
+  <Geometry wingArea="845.00" wingSpan="79.80" />
+  <Aero cd0Clean="0.011515" oswaldE="0.82" clMaxClean="1.48" clMaxCruise="0.64" />
+  <Engine thrustSLS="311000" lapseSlope="0.54" flatRatingC="30" hotDaySlope="0.010"
+          bleedPenaltyPct="0.028" antiIcePenaltyPct="0.010" apuBleedPenaltyPct="0.010" minThrustFraction="0.75" maxFlexTempC="65" />
+  <Autobrakes>
+    <Autobrake name="OFF" decel="0" />
+    <Autobrake name="LO" decel="1.7" />
+    <Autobrake name="MED" decel="2.5" />
+    <Autobrake name="MAX" decel="3.2" />
+  </Autobrakes>
+  <Reverse fullKt="80" zeroKt="40" />
+  <Limits vmo="340" mmo="0.89" vmcg="120" vmca="125" maxBrakeEnergyJ="2.20e9" maxAltFt="43000" maxCrosswind="35" />
+
+  <Takeoff rotationTime="3.5" vlofOverVr="1.05" groundRollFactor="1.2382" airDistanceFactor="1.2382"
+           spoolDownTime="2.0" brakeMuDry="0.40" brakeMuWet="0.25" brakeMuContaminated="0.12"
+           v1MarginOverVmcg="1.0">
+    <Flaps name="CONF 1+F" clMax="2.10" cd0="0.0450" clGround="0.34" oswaldE="0.78" vfe="250" default="true" note="默认起飞构型" />
+    <Flaps name="CONF 2"   clMax="2.25" cd0="0.0560" clGround="0.44" oswaldE="0.76" vfe="230" />
+    <Flaps name="CONF 3"   clMax="2.40" cd0="0.0680" clGround="0.52" oswaldE="0.74" vfe="215" />
+  </Takeoff>
+
+  <Landing vrefOverVsr="1.23" airDistanceFactor="1.00" groundRollFactor="1.8823"
+           touchdownOverVref="0.99" brakeTransition="2.0" spoilerLiftDump="0.85">
+    <Flaps name="CONF 3"    clMax="2.05" cd0="0.0820" clGround="0.50" oswaldE="0.74" vfe="215" />
+    <Flaps name="CONF FULL" clMax="2.20" cd0="0.1000" clGround="0.56" oswaldE="0.72" vfe="195" default="true" note="默认着陆构型" />
+  </Landing>
+
+  <Cruise mach="0.85" initialAltFt="35000" maxAltFt="43000" cd0Factor="1.10" sfc="0.0560"
+          climbRocSL="2000" climbRocRefWeight="485000" climbCeilingFt="44000" climbRocExp="0.8" holdIas="240" climbIas="310" climbMach="0.83" climbThrustFactor="0.86" climbSfcFactor="1.06"
+          descentIas="310" descentMach="0.83" descentRate="2400" descentFuelFlow="4500"
+          holdFuelFlow="0" holdAltFt="1500" taxiFuelFlow="2400" apuFuelFlow="400"
+          approachFuel="650" takeoffFuel="500" />
+  <Notes>全球最大的超大型四发宽体客机,双层客舱。最大起飞重量 575 吨,对跑道长度与道面承载要求极高。</Notes>
+</Aircraft>

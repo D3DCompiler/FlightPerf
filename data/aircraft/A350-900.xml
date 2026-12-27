@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Airbus A350-900  (Rolls-Royce Trent XWB-84)
+  数据来源:Airbus 公开技术数据、EASA TCDS、公开性能图表
+-->
+<Aircraft ident="A350-900" name="Airbus A350-900" manufacturer="Airbus" icao="A359"
+          category="宽体干线" family="Airbus A350" engine="Trent XWB-84" engines="2"
+          dataSource="Airbus 公开技术数据(尚未按原始文件核对)">
+  <Mass oew="142400" mtow="280000" mlw="207000" mzfw="195700" maxFuel="125000" fuelDensity="0.803" />
+  <Cg macM="7.837" tailArmM="33.4" refPercent="25" note="macM: A320 系列取自 EASA TCDS; 其余按梯形机翼推导。tailArmM 为工程估算(0.50 x 机身长度),官方公开文件未给出。" />
+  <Geometry wingArea="442.00" wingSpan="64.75" />
+  <Aero cd0Clean="0.013260" oswaldE="0.87" clMaxClean="1.50" clMaxCruise="0.68" />
+  <Engine thrustSLS="374000" lapseSlope="0.50" flatRatingC="32" hotDaySlope="0.009"
+          bleedPenaltyPct="0.026" antiIcePenaltyPct="0.010" apuBleedPenaltyPct="0.010" minThrustFraction="0.75" maxFlexTempC="65" />
+  <Autobrakes>
+    <Autobrake name="OFF" decel="0" />
+    <Autobrake name="LO" decel="1.7" />
+    <Autobrake name="MED" decel="2.5" />
+    <Autobrake name="MAX" decel="3.2" />
+  </Autobrakes>
+  <Reverse fullKt="80" zeroKt="40" />
+  <Limits vmo="330" mmo="0.89" vmcg="115" vmca="118" maxBrakeEnergyJ="1.05e9" maxAltFt="43100" maxCrosswind="35" />
+
+  <Takeoff rotationTime="3.0" vlofOverVr="1.05" groundRollFactor="1.5136" airDistanceFactor="1.5136"
+           spoolDownTime="2.0" brakeMuDry="0.40" brakeMuWet="0.25" brakeMuContaminated="0.12"
+           v1MarginOverVmcg="1.0">
+    <Flaps name="CONF 1+F" clMax="1.95" cd0="0.0420" clGround="0.33" oswaldE="0.79" vfe="235" default="true" note="默认起飞构型" />
+    <Flaps name="CONF 2"   clMax="2.10" cd0="0.0530" clGround="0.43" oswaldE="0.76" vfe="215" />
+    <Flaps name="CONF 3"   clMax="2.25" cd0="0.0640" clGround="0.50" oswaldE="0.74" vfe="195" />
+  </Takeoff>
+
+  <Landing vrefOverVsr="1.23" airDistanceFactor="1.00" groundRollFactor="1.7122"
+           touchdownOverVref="0.99" brakeTransition="2.0" spoilerLiftDump="0.85">
+    <Flaps name="CONF 3"    clMax="2.10" cd0="0.0800" clGround="0.50" oswaldE="0.74" vfe="195" />
+    <Flaps name="CONF FULL" clMax="2.25" cd0="0.0990" clGround="0.56" oswaldE="0.72" vfe="180" default="true" note="默认着陆构型" />
+  </Landing>
+
+  <Cruise mach="0.85" initialAltFt="37000" maxAltFt="43100" cd0Factor="1.08" sfc="0.0545"
+          climbRocSL="2800" climbRocRefWeight="235000" climbCeilingFt="44000" climbRocExp="0.76" holdIas="230" climbIas="310" climbMach="0.83" climbThrustFactor="0.86" climbSfcFactor="1.06"
+          descentIas="310" descentMach="0.83" descentRate="2400" descentFuelFlow="2400"
+          holdFuelFlow="0" holdAltFt="1500" taxiFuelFlow="1250" apuFuelFlow="230"
+          approachFuel="360" takeoffFuel="270" />
+  <Notes>双发宽体远程客机,全复合材料机翼。与 787-9 同级但载客量与航程更大。</Notes>
+</Aircraft>

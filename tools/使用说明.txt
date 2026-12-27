@@ -1,0 +1,140 @@
+﻿FlightPerf 起降性能计算   —— 使用说明
+================================================================
+
+一、怎么装、怎么运行
+
+    【如果拿到的是 FlightPerf-Setup.exe(安装包)】
+
+        双击 → 选择安装位置 → 安装。装完会创建开始菜单快捷方式
+        (可选桌面快捷方式),之后从快捷方式启动即可。
+
+        安装界面上还有一个选项:
+
+            [ ] 同时安装 X-Plane 座舱插件
+
+        勾上它,程序会同时把座舱插件装到 X-Plane 里
+        (路径形如 <X-Plane>\Resources\plugins\FlightPerf\)。
+        安装程序会自动在常见位置查找 X-Plane;找不到就点「浏览...」
+        选到 X-Plane 12 的根目录(含 Resources 文件夹的那一层)。
+        不勾也能装,只是没有座舱面板。
+
+        卸载:开始菜单里的「卸载 FlightPerf」,或
+              控制面板 → 程序和功能 → FlightPerf。
+        卸载会把主程序和插件一起删掉。
+
+    【如果拿到的是 FlightPerf.zip(免安装版)】
+
+        解压后双击 FlightPerf.exe 即可,无需安装。
+        插件相关的文件在压缩包里单独放置,见下面第三节。
+
+----------------------------------------------------------------
+
+二、运行环境
+
+    · Windows 7 SP1 及以上(建议 Windows 10 / 11)
+    · .NET Framework 4.8(Windows 10 1809 以后自带)
+    · 安装包默认装到当前用户目录,不需要管理员权限,不弹 UAC
+    · 座舱插件另需 X-Plane 12
+
+----------------------------------------------------------------
+
+三、X-Plane 座舱插件
+
+    插件让 FlightPerf 出现在 X-Plane 的 Plugins 菜单里,
+    在座舱内直接算 V 速、跑道长度、VREF 与燃油。
+
+    用法:
+        1. 启动 X-Plane
+        2. 菜单 Plugins → FlightPerf → 打开计算面板
+        3. 面板里点「读模拟器」可自动填入当前重量、标高、温度、气压与风
+        4. 想绑快捷键:设置 → 键盘 → 搜索 FlightPerf/toggle_panel
+
+    计算由本机服务完成,服务在 X-Plane 启动时自动拉起、退出时自动关闭,
+    不会常驻后台,也不会开机自启。
+
+    【免安装版怎么放】
+
+        压缩包里:
+            FlightPerf.xpl              ← 插件本体
+            X-Plane插件\                ← 插件运行需要的配套文件
+
+        在 X-Plane 里建好这个结构:
+
+            <X-Plane>\Resources\plugins\FlightPerf\
+                win_x64\FlightPerf.xpl           ← 把压缩包根目录的 FlightPerf.xpl 放进来
+                FlightPerf-Server.exe            ← 本目录「X-Plane插件」里的文件
+                FlightPerf.Core.dll
+                data\simspec.csv
+                web\index.html
+
+        也就是说:FlightPerf.xpl 要放进 FlightPerf\win_x64\ 子目录,
+        其余文件放在 FlightPerf\ 下。
+
+----------------------------------------------------------------
+
+四、目录内容
+
+    安装包装出来的目录只含桌面程序本体:
+
+        FlightPerf.exe              主程序
+        FlightPerf.Core.dll         计算内核
+        data\aircraft\*.xml         机型性能数据
+                                    (可自行编辑,外部文件优先于内置数据)
+
+    如果勾选了插件,另有一份装在 X-Plane 下:
+
+        <X-Plane>\Resources\plugins\FlightPerf\
+            win_x64\FlightPerf.xpl  座舱面板插件
+            FlightPerf-Server.exe   本机计算服务
+            FlightPerf.Core.dll     计算内核(与桌面版同一份)
+            data\simspec.csv        机模规格覆盖表
+            web\index.html          网页版(可选)
+
+    本说明文件只随免安装 zip 提供,不会被安装到安装目录里。
+
+----------------------------------------------------------------
+
+五、安装包命令行(一般用不到)
+
+    FlightPerf-Setup.exe /silent            静默安装到默认目录
+    FlightPerf-Setup.exe /dir:"路径"        指定安装目录
+    FlightPerf-Setup.exe /nodesktop         不创建桌面快捷方式
+
+    FlightPerf-Setup.exe /plugin /xplane:"<X-Plane 路径>"
+                                            静默安装并同时装插件
+    FlightPerf-Setup.exe /uninstall         卸载
+
+----------------------------------------------------------------
+
+六、关于第一次运行
+
+    用安装包装出来的文件不带「来自 Internet」标记,直接运行即可。
+
+    如果用免安装 zip 并靠资源管理器解压,Windows 会给每个文件打上该标记,
+    第一次运行可能弹一次「Windows 已保护你的电脑」——
+    点「更多信息」→「仍要运行」即可,之后不会再弹。
+
+    想连第一次都不被拦:用 7-Zip 等第三方工具解压,或解压前先在压缩包上
+    右键 → 属性 → 勾选「解除锁定」。
+----------------------------------------------------------------
+
+七、安装失败怎么办
+
+    安装程序会把失败的**具体文件路径**和原因一起显示出来。常见三种:
+
+    【"正在运行,文件被占用"】
+        先退出 FlightPerf 和 X-Plane,再装。
+
+    【"没有权限写入安装目录" / "访问被拒绝"】
+        说明选的目录不可写。点「确定」后再点一次「安装」,
+        程序会问你是否**以管理员身份重试**,选「是」即可。
+        也可以直接改装到用户目录(默认位置 %LOCALAPPDATA%\FlightPerf),
+        那里永远可写,不需要管理员。
+
+    【插件那一步失败,但主程序装好了】
+        最常见的两个原因:
+          · X-Plane 正在运行 → 插件 .xpl 被占住,退出 X-Plane 后重装;
+          · 选的不是 X-Plane 根目录 → 要选含 Resources 文件夹的那一层。
+        主程序不受影响,修好后再装一次即可。
+
+    如果报的是别的错误,把它显示的完整文字发出来就能定位。

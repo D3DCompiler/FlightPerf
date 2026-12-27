@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Airbus A321neo (ACF)  (CFM LEAP-1A32)
+  数据来源:Airbus 公开技术数据、EASA TCDS、公开性能图表
+-->
+<Aircraft ident="A321-251N" name="Airbus A321-251N" manufacturer="Airbus" icao="A21N"
+          category="窄体干线" family="Airbus A321" engine="CFM LEAP-1A32" engines="2"
+          dataSource="Airbus ACAP A321 (2024-06) 流42 + EASA TCDS EASA.A.064 Iss.12">
+  <Mass oew="50100" mtow="97000" mlw="79200" mzfw="75600" maxFuel="25830" fuelDensity="0.8" />
+  <Cg macM="4.1935" tailArmM="19.366" refPercent="25" note="macM/tailArmM 取自 X-Plane 高保真机模(ToLiss / FlightFactor 等)的 .acf 气动几何:按分段梯形面元算 MAC 与气动中心,力臂 = 平尾气动中心 − 机翼气动中心。A320 系列 MAC 另与 EASA TCDS 4.1935 m 交叉校验,偏差 0.25%。非厂商 AFM 数据。" />
+  <Geometry wingArea="122.60" wingSpan="35.80" />
+  <Aero cd0Clean="0.019187" oswaldE="0.85" clMaxClean="1.52" clMaxCruise="0.66" />
+  <Engine thrustSLS="143500" lapseSlope="0.52" flatRatingC="32" hotDaySlope="0.009"
+          bleedPenaltyPct="0.028" antiIcePenaltyPct="0.010" apuBleedPenaltyPct="0.010" minThrustFraction="0.75" maxFlexTempC="65" />
+  <Autobrakes>
+    <Autobrake name="OFF" decel="0" />
+    <Autobrake name="LO" decel="1.7" />
+    <Autobrake name="MED" decel="2.5" />
+    <Autobrake name="MAX" decel="3.2" />
+  </Autobrakes>
+  <Reverse fullKt="80" zeroKt="40" />
+  <Limits vmo="350" mmo="0.82" vmcg="112" vmca="116" maxBrakeEnergyJ="3.20e8" maxAltFt="39800" maxCrosswind="35" />
+
+  <Takeoff rotationTime="3.0" vlofOverVr="1.05" groundRollFactor="1.2836" airDistanceFactor="1.2836"
+           spoolDownTime="2.0" brakeMuDry="0.40" brakeMuWet="0.25" brakeMuContaminated="0.12"
+           v1MarginOverVmcg="1.0">
+    <Flaps name="CONF 1+F" clMax="2.08" cd0="0.0465" clGround="0.35" oswaldE="0.78" vfe="215" default="true" note="默认起飞构型" />
+    <Flaps name="CONF 2"   clMax="2.22" cd0="0.0560" clGround="0.45" oswaldE="0.76" vfe="200" />
+    <Flaps name="CONF 3"   clMax="2.40" cd0="0.0690" clGround="0.52" oswaldE="0.74" vfe="185" />
+  </Takeoff>
+
+  <Landing vrefOverVsr="1.23" airDistanceFactor="1.00" groundRollFactor="1.2121"
+           touchdownOverVref="0.99" brakeTransition="2.0" spoilerLiftDump="0.85">
+    <Flaps name="CONF 3"    clMax="2.40" cd0="0.0840" clGround="0.52" oswaldE="0.74" vfe="185" />
+    <Flaps name="CONF FULL" clMax="2.60" cd0="0.1040" clGround="0.58" oswaldE="0.72" vfe="177" default="true" note="默认着陆构型" />
+  </Landing>
+
+  <Cruise mach="0.78" initialAltFt="35000" maxAltFt="39800" cd0Factor="1.09" sfc="0.0560"
+          climbRocSL="2600" climbRocRefWeight="79500" climbCeilingFt="41000" climbRocExp="0.76" holdIas="220" climbIas="290" climbMach="0.78" climbThrustFactor="0.86" climbSfcFactor="1.06"
+          descentIas="290" descentMach="0.78" descentRate="2200" descentFuelFlow="1150"
+          holdFuelFlow="0" holdAltFt="1500" taxiFuelFlow="720" apuFuelFlow="110"
+          approachFuel="190" takeoffFuel="125" />
+  <Notes>A320 加长型,ACF 灵活客舱构型。最大起飞重量 93.5 吨,是与 737-9/10 同级的单通道远程型。</Notes>
+</Aircraft>

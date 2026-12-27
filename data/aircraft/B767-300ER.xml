@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Airbus A330-300  (CF6-80E1A4)
+  数据来源:Airbus 公开技术数据、EASA TCDS、公开性能图表
+-->
+<Aircraft ident="B767-300ER" name="Boeing 767-300ER" manufacturer="Airbus" icao="B763"
+          category="宽体干线" family="Boeing 767" engine="PW4056" engines="2"
+          dataSource="X-Plane 763 机模 .acf(重量/燃油/限制/几何)+ 767 FCOM(MLW/MZFW)">
+  <Mass oew="91807" mtow="187334" mlw="145150" mzfw="133810" maxFuel="73028" fuelDensity="0.785" />
+  <Cg macM="7.287" tailArmM="24.18" refPercent="25" note="来自机模 .acf 气动几何推算" />
+  <Geometry wingArea="283.3" wingSpan="47.57" />
+  <Aero cd0Clean="0.015403" oswaldE="0.85" clMaxClean="1.52" clMaxCruise="0.66" />
+  <Engine thrustSLS="273600" lapseSlope="0.55" flatRatingC="30" hotDaySlope="0.010"
+          bleedPenaltyPct="0.030" antiIcePenaltyPct="0.010" apuBleedPenaltyPct="0.010" minThrustFraction="0.75" maxFlexTempC="65" />
+  <Autobrakes>
+    <Autobrake name="OFF" decel="0" />
+    <Autobrake name="LO" decel="1.7" />
+    <Autobrake name="MED" decel="2.5" />
+    <Autobrake name="MAX" decel="3.2" />
+  </Autobrakes>
+  <Reverse fullKt="80" zeroKt="40" />
+  <Limits vmo="360" mmo="0.86" vmcg="115" vmca="120" maxBrakeEnergyJ="7.50e8" maxAltFt="43100" maxCrosswind="35" />
+
+  <Takeoff rotationTime="3.0" vlofOverVr="1.05" groundRollFactor="1.4409" airDistanceFactor="1.4409"
+           spoolDownTime="2.0" brakeMuDry="0.40" brakeMuWet="0.25" brakeMuContaminated="0.12"
+           v1MarginOverVmcg="1.0">
+    <Flaps name="FLAPS 5"  clMax="2.02" cd0="0.0450" clGround="0.34" oswaldE="0.78" vfe="250" default="true" note="默认起飞构型" />
+    <Flaps name="FLAPS 15" clMax="2.22" cd0="0.0580" clGround="0.45" oswaldE="0.75" vfe="215" />
+  </Takeoff>
+
+  <Landing vrefOverVsr="1.23" airDistanceFactor="1.00" groundRollFactor="1.3775"
+           touchdownOverVref="0.99" brakeTransition="2.0" spoilerLiftDump="0.85">
+    <Flaps name="FLAPS 25" clMax="2.30" cd0="0.0850" clGround="0.52" oswaldE="0.74" vfe="195" default="true" note="默认着陆构型" />
+    <Flaps name="FLAPS 30" clMax="2.48" cd0="0.1030" clGround="0.58" oswaldE="0.72" vfe="175" />
+  </Landing>
+
+  <Cruise mach="0.8" initialAltFt="35000" maxAltFt="41100" cd0Factor="1.10" sfc="0.0585"
+          climbRocSL="2400" climbRocRefWeight="160000" climbCeilingFt="43000" climbRocExp="0.78" holdIas="230" climbIas="300" climbMach="0.80" climbThrustFactor="0.86" climbSfcFactor="1.06"
+          descentIas="300" descentMach="0.80" descentRate="2300" descentFuelFlow="2200"
+          holdFuelFlow="0" holdAltFt="1500" taxiFuelFlow="1100" apuFuelFlow="220"
+          approachFuel="340" takeoffFuel="250" />
+  <Notes>双发宽体中远程客机。重量、燃油、使用限制取自机模 .acf 与 767 FCOM;襟翼 CLmax、刹车能量、VMCG/VMCA、气动系数为本程序标定值。非 AFM 数据。</Notes>
+</Aircraft>

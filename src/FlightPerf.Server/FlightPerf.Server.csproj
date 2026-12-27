@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7E3A1B10-0005-4B02-9D02-0B1C2D3E4F05}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>FlightPerf.Server</RootNamespace>
+    <AssemblyName>FlightPerf-Server</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <OutputPath>..\..\build\server\</OutputPath>
+    <IntermediateOutputPath>..\..\build\obj\Server\$(Configuration)\</IntermediateOutputPath>
+    <BaseIntermediateOutputPath>..\..\build\obj\Server\</BaseIntermediateOutputPath>
+    <LangVersion>5</LangVersion>
+    <CodePage>65001</CodePage>
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugType Condition=" '$(Configuration)' == 'Release' ">none</DebugType>
+    <Optimize Condition=" '$(Configuration)' == 'Release' ">true</Optimize>
+    <NoWarn>1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Core">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\FlightPerf.Resources\simspec.csv">
+      <Link>data\simspec.csv</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FlightPerf.Core\FlightPerf.Core.csproj">
+      <Project>{7E3A1B10-0001-4A01-9C01-0A1B2C3D4E01}</Project>
+      <Name>FlightPerf.Core</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

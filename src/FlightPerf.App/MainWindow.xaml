@@ -1,0 +1,111 @@
+<Window x:Class="FlightPerf.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:FlightPerf.App.Views"
+        Title="FlightPerf · 起降性能计算" Height="820" Width="1320"
+        MinHeight="640" MinWidth="1080"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BkWindow}"
+        TextOptions.TextFormattingMode="Display"
+        UseLayoutRounding="True">
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <!-- ============================================ 顶部 -->
+    <Border Grid.Row="0" Background="{StaticResource BkHeader}"
+            BorderBrush="{StaticResource BdBorder}" BorderThickness="0,0,0,1">
+      <Grid Margin="16,10,16,10">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="24" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+          <TextBlock Text="FlightPerf" Style="{StaticResource Title}" />
+          <TextBlock Text="主流民航机型 · 起飞 / 降落 / 燃油航程性能计算"
+                     Style="{StaticResource SubTitle}" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBlock Text="机型" Style="{StaticResource Label}" Margin="0,0,8,0" />
+          <ComboBox Width="210" ItemsSource="{Binding AircraftFamilies}"
+                    SelectedItem="{Binding SelectedFamily, Mode=TwoWay}"
+                    DisplayMemberPath="Name" />
+          <TextBlock Text="发动机" Style="{StaticResource Label}" Margin="14,0,8,0" />
+          <ComboBox Width="240" ItemsSource="{Binding AircraftVariants}"
+                    SelectedItem="{Binding SelectedAircraft, Mode=TwoWay}">
+            <ComboBox.ItemTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding EngineDisplay}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+          <TextBlock Text="{Binding AircraftSummary}" Style="{StaticResource Unit}"
+                     Margin="12,0,0,0" VerticalAlignment="Center" MaxWidth="360"
+                     TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center">
+          <Border Background="{StaticResource BkCard}" BorderBrush="{StaticResource BdBorder}"
+                  BorderThickness="1" CornerRadius="4" Padding="3">
+            <StackPanel Orientation="Horizontal">
+              <RadioButton Content="公制" GroupName="Units" Margin="6,2,10,2"
+                           IsChecked="{Binding UseMetric, Mode=TwoWay}" />
+              <RadioButton Content="英制" GroupName="Units" Margin="0,2,10,2"
+                           IsChecked="{Binding UseImperial, Mode=TwoWay}" />
+            </StackPanel>
+          </Border>
+          <TextBlock Text="速度" Style="{StaticResource Label}" Margin="14,0,8,0" />
+          <ComboBox Width="96" SelectedIndex="{Binding SpeedUnitIndex, Mode=TwoWay}">
+            <ComboBoxItem Content="节 kt" />
+            <ComboBoxItem Content="公里/时" />
+            <ComboBoxItem Content="米/秒" />
+          </ComboBox>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- ============================================ 主体 -->
+    <TabControl Grid.Row="1" SelectedIndex="{Binding SelectedTab, Mode=TwoWay}">
+      <TabItem Header="起飞性能">
+        <views:TakeoffView DataContext="{Binding Takeoff}" />
+      </TabItem>
+      <TabItem Header="降落性能">
+        <views:LandingView DataContext="{Binding Landing}" />
+      </TabItem>
+      <TabItem Header="燃油 · 航程 · 续航">
+        <views:FuelView DataContext="{Binding Fuel}" />
+      </TabItem>
+      <TabItem Header="机型数据">
+        <views:FleetView DataContext="{Binding FleetVm}" />
+      </TabItem>
+    </TabControl>
+
+    <!-- ============================================ 状态栏 -->
+    <Border Grid.Row="2" Background="{StaticResource BkHeader}"
+            BorderBrush="{StaticResource BdBorder}" BorderThickness="0,1,0,0">
+      <Grid Margin="16,6,16,6">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0">
+          <TextBlock Text="{Binding Status}" Style="{StaticResource SubTitle}" />
+          <TextBlock Text="{Binding DataSourceText}" Style="{StaticResource SubTitle}"
+                     Foreground="{StaticResource FgDim}" FontSize="10.5" />
+        </StackPanel>
+        <TextBlock Grid.Column="1" VerticalAlignment="Center"
+                   Style="{StaticResource SubTitle}" Foreground="{StaticResource Warn}"
+                   Text="⚠ 工程近似模型 · 仅用于飞行模拟,不得作为真实运行依据" />
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Boeing 787-9 Dreamliner  (GEnx-1B76)
+  数据来源:Boeing 公开机场规划文件、FAA TCDS、公开性能图表
+-->
+<Aircraft ident="B787-9" name="Boeing 787-9 Dreamliner" manufacturer="Boeing" icao="B789"
+          category="宽体干线" family="Boeing 787" engine="GEnx-1B76" engines="2"
+          dataSource="Boeing 公开机场规划文件(尚未按原始文件核对)">
+  <Mass oew="128850" mtow="254011" mlw="192777" mzfw="181437" maxFuel="101456" fuelDensity="0.803" />
+  <Cg macM="8.1618" tailArmM="25.576" refPercent="25" note="macM/tailArmM 取自 X-Plane 高保真机模(ToLiss / FlightFactor 等)的 .acf 气动几何:按分段梯形面元算 MAC 与气动中心,力臂 = 平尾气动中心 − 机翼气动中心。A320 系列 MAC 另与 EASA TCDS 4.1935 m 交叉校验,偏差 0.25%。非厂商 AFM 数据。" />
+  <Geometry wingArea="377.00" wingSpan="60.12" />
+  <Aero cd0Clean="0.013740" oswaldE="0.87" clMaxClean="1.50" clMaxCruise="0.68" />
+  <Engine thrustSLS="338000" lapseSlope="0.50" flatRatingC="32" hotDaySlope="0.009"
+          bleedPenaltyPct="0.026" antiIcePenaltyPct="0.010" apuBleedPenaltyPct="0.010" minThrustFraction="0.75" maxFlexTempC="65" />
+  <Autobrakes>
+    <Autobrake name="OFF" decel="0" />
+    <Autobrake name="1" decel="1.0" />
+    <Autobrake name="2" decel="1.5" />
+    <Autobrake name="3" decel="2.0" />
+    <Autobrake name="4" decel="2.5" />
+    <Autobrake name="MAX" decel="3.0" />
+  </Autobrakes>
+  <Reverse fullKt="80" zeroKt="40" />
+  <Limits vmo="330" mmo="0.90" vmcg="115" vmca="118" maxBrakeEnergyJ="9.50e8" maxAltFt="43000" maxCrosswind="40" />
+
+  <Takeoff rotationTime="3.0" vlofOverVr="1.05" groundRollFactor="1.3843" airDistanceFactor="1.3843"
+           spoolDownTime="2.0" brakeMuDry="0.40" brakeMuWet="0.25" brakeMuContaminated="0.12"
+           v1MarginOverVmcg="1.0">
+    <Flaps name="FLAPS 5"  clMax="1.90" cd0="0.0420" clGround="0.32" oswaldE="0.80" vfe="240" default="true" note="默认起飞构型" />
+    <Flaps name="FLAPS 15" clMax="2.05" cd0="0.0530" clGround="0.42" oswaldE="0.76" vfe="210" />
+    <Flaps name="FLAPS 20" clMax="2.15" cd0="0.0590" clGround="0.48" oswaldE="0.74" vfe="200" />
+  </Takeoff>
+
+  <Landing vrefOverVsr="1.23" airDistanceFactor="1.00" groundRollFactor="1.5433"
+           touchdownOverVref="0.99" brakeTransition="2.0" spoilerLiftDump="0.85">
+    <Flaps name="FLAPS 20" clMax="2.15" cd0="0.0760" clGround="0.48" oswaldE="0.74" vfe="200" />
+    <Flaps name="FLAPS 25" clMax="2.20" cd0="0.0870" clGround="0.54" oswaldE="0.72" vfe="190" />
+    <Flaps name="FLAPS 30" clMax="2.25" cd0="0.0980" clGround="0.58" oswaldE="0.70" vfe="180" default="true" note="默认着陆构型" />
+  </Landing>
+
+  <Cruise mach="0.85" initialAltFt="36000" maxAltFt="43000" cd0Factor="1.08" sfc="0.0550"
+          climbRocSL="2700" climbRocRefWeight="215000" climbCeilingFt="44000" climbRocExp="0.76" holdIas="230" climbIas="310" climbMach="0.83" climbThrustFactor="0.86" climbSfcFactor="1.06"
+          descentIas="310" descentMach="0.83" descentRate="2400" descentFuelFlow="2300"
+          holdFuelFlow="0" holdAltFt="1500" taxiFuelFlow="1200" apuFuelFlow="220"
+          approachFuel="350" takeoffFuel="260" />
+  <Notes>复合材料主结构宽体中远程客机。787 系列巡航马赫数高(0.85)、气动效率好,是同级中燃油效率最优的机型之一。</Notes>
+</Aircraft>

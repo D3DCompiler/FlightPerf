@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Boeing 777-300ER  (GE90-115B)
+  数据来源:Boeing 公开机场规划文件、FAA TCDS、公开性能图表
+-->
+<Aircraft ident="B777-300ER" name="Boeing 777-300ER" manufacturer="Boeing" icao="B77W"
+          category="宽体干线" family="Boeing 777" engine="GE90-115B" engines="2"
+          dataSource="Boeing 公开机场规划文件(尚未按原始文件核对)">
+  <Mass oew="167800" mtow="351534" mlw="251290" mzfw="237680" maxFuel="145538" fuelDensity="0.803" />
+  <Cg macM="7.738" tailArmM="36.93" refPercent="25" note="macM: A320 系列取自 EASA TCDS; 其余按梯形机翼推导。tailArmM 为工程估算(0.50 x 机身长度),官方公开文件未给出。" />
+  <Geometry wingArea="436.80" wingSpan="64.80" />
+  <Aero cd0Clean="0.012013" oswaldE="0.85" clMaxClean="1.50" clMaxCruise="0.65" />
+  <Engine thrustSLS="513000" lapseSlope="0.52" flatRatingC="30" hotDaySlope="0.010"
+          bleedPenaltyPct="0.030" antiIcePenaltyPct="0.010" apuBleedPenaltyPct="0.010" minThrustFraction="0.75" maxFlexTempC="65" />
+  <Autobrakes>
+    <Autobrake name="OFF" decel="0" />
+    <Autobrake name="1" decel="1.0" />
+    <Autobrake name="2" decel="1.5" />
+    <Autobrake name="3" decel="2.0" />
+    <Autobrake name="4" decel="2.5" />
+    <Autobrake name="MAX" decel="3.0" />
+  </Autobrakes>
+  <Reverse fullKt="80" zeroKt="40" />
+  <Limits vmo="330" mmo="0.84" vmcg="115" vmca="120" maxBrakeEnergyJ="1.30e9" maxAltFt="43100" maxCrosswind="40" />
+
+  <Takeoff rotationTime="3.0" vlofOverVr="1.05" groundRollFactor="1.3605" airDistanceFactor="1.3605"
+           spoolDownTime="2.0" brakeMuDry="0.40" brakeMuWet="0.25" brakeMuContaminated="0.12"
+           v1MarginOverVmcg="1.0">
+    <Flaps name="FLAPS 5"  clMax="1.85" cd0="0.0430" clGround="0.32" oswaldE="0.80" vfe="245" default="true" note="默认起飞构型" />
+    <Flaps name="FLAPS 15" clMax="2.00" cd0="0.0560" clGround="0.42" oswaldE="0.76" vfe="210" />
+    <Flaps name="FLAPS 20" clMax="2.10" cd0="0.0620" clGround="0.48" oswaldE="0.74" vfe="200" />
+  </Takeoff>
+
+  <Landing vrefOverVsr="1.23" airDistanceFactor="1.00" groundRollFactor="1.6316"
+           touchdownOverVref="0.99" brakeTransition="2.0" spoilerLiftDump="0.85">
+    <Flaps name="FLAPS 20" clMax="2.10" cd0="0.0790" clGround="0.48" oswaldE="0.74" vfe="200" />
+    <Flaps name="FLAPS 25" clMax="2.25" cd0="0.0920" clGround="0.54" oswaldE="0.72" vfe="190" />
+    <Flaps name="FLAPS 30" clMax="2.40" cd0="0.1080" clGround="0.58" oswaldE="0.70" vfe="180" default="true" note="默认着陆构型" />
+  </Landing>
+
+  <Cruise mach="0.84" initialAltFt="33000" maxAltFt="43100" cd0Factor="1.10" sfc="0.0575"
+          climbRocSL="2500" climbRocRefWeight="295000" climbCeilingFt="44000" climbRocExp="0.78" holdIas="230" climbIas="310" climbMach="0.82" climbThrustFactor="0.86" climbSfcFactor="1.06"
+          descentIas="310" descentMach="0.82" descentRate="2400" descentFuelFlow="2600"
+          holdFuelFlow="0" holdAltFt="1500" taxiFuelFlow="1400" apuFuelFlow="250"
+          approachFuel="400" takeoffFuel="300" />
+  <Notes>双发宽体远程客机,GE90-115B 是目前推力最大的商用涡扇之一。典型布局 350-400 座。</Notes>
+</Aircraft>

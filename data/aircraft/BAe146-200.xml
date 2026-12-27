@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Airbus A330-300  (CF6-80E1A4)
+  数据来源:Airbus 公开技术数据、EASA TCDS、公开性能图表
+-->
+<Aircraft ident="BAe146-200" name="BAe 146-200" manufacturer="Airbus" icao="B462"
+          category="支线客机" family="BAe 146" engine="ALF502R-5" engines="4"
+          dataSource="X-Plane BAe146 机模 .acf + 146 Professional 手册(MLW/MZFW)">
+  <Mass oew="22226" mtow="38102" mlw="36740" mzfw="33339" maxFuel="9362" fuelDensity="0.785" />
+  <Cg macM="3.207" tailArmM="12.98" refPercent="25" note="来自机模 .acf 气动几何推算" />
+  <Geometry wingArea="77.3" wingSpan="26.34" />
+  <Aero cd0Clean="0.016958" oswaldE="0.85" clMaxClean="1.52" clMaxCruise="0.66" />
+  <Engine thrustSLS="31000" lapseSlope="0.55" flatRatingC="30" hotDaySlope="0.010"
+          bleedPenaltyPct="0.030" antiIcePenaltyPct="0.010" apuBleedPenaltyPct="0.010" minThrustFraction="0.75" maxFlexTempC="65" />
+  <Autobrakes>
+    <Autobrake name="OFF" decel="0" />
+    <Autobrake name="LO" decel="1.7" />
+    <Autobrake name="MED" decel="2.5" />
+    <Autobrake name="MAX" decel="3.2" />
+  </Autobrakes>
+  <Reverse fullKt="80" zeroKt="40" />
+  <Limits vmo="300" mmo="0.7" vmcg="100" vmca="104" maxBrakeEnergyJ="2.20e8" maxAltFt="35000" maxCrosswind="30" />
+
+  <Takeoff rotationTime="3.0" vlofOverVr="1.05" groundRollFactor="1.2848" airDistanceFactor="1.2848"
+           spoolDownTime="2.0" brakeMuDry="0.40" brakeMuWet="0.25" brakeMuContaminated="0.12"
+           v1MarginOverVmcg="1.0">
+    <Flaps name="FLAP 18" clMax="2.05" cd0="0.0470" clGround="0.36" oswaldE="0.78" vfe="185" default="true" note="默认起飞构型" />
+    <Flaps name="FLAP 24" clMax="2.25" cd0="0.0600" clGround="0.46" oswaldE="0.75" vfe="160" />
+  </Takeoff>
+
+  <Landing vrefOverVsr="1.23" airDistanceFactor="1.00" groundRollFactor="0.5048"
+           touchdownOverVref="0.99" brakeTransition="2.0" spoilerLiftDump="0.85">
+    <Flaps name="FLAP 33" clMax="2.35" cd0="0.0880" clGround="0.54" oswaldE="0.74" vfe="150" default="true" note="默认着陆构型" />
+    <Flaps name="FLAP 42" clMax="2.55" cd0="0.1080" clGround="0.60" oswaldE="0.72" vfe="135" />
+  </Landing>
+
+  <Cruise mach="0.68" initialAltFt="35000" maxAltFt="41100" cd0Factor="1.10" sfc="0.065"
+          climbRocSL="2200" climbRocRefWeight="36000" climbCeilingFt="31000" climbRocExp="0.76" holdIas="230" climbIas="300" climbMach="0.80" climbThrustFactor="0.86" climbSfcFactor="1.06"
+          descentIas="300" descentMach="0.80" descentRate="2300" descentFuelFlow="900"
+          holdFuelFlow="0" holdAltFt="1500" taxiFuelFlow="420" apuFuelFlow="90"
+          approachFuel="120" takeoffFuel="85" />
+  <Notes>四发支线客机(高上单翼、T 尾)。重量、燃油、使用限制取自机模 .acf 与手册;襟翼 CLmax、刹车能量、气动系数为本程序标定值。非 AFM 数据。</Notes>
+</Aircraft>

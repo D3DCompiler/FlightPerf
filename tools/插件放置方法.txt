@@ -1,0 +1,37 @@
+﻿FlightPerf 座舱插件  —— 放置方法
+================================================================
+
+这个文件夹里是插件运行需要的配套文件;
+插件本体 FlightPerf.xpl 在压缩包的根目录(单独放,方便取用)。
+
+一、目标结构
+
+    在 X-Plane 12 里建出下面这个结构:
+
+        <X-Plane>\Resources\plugins\FlightPerf\
+            win_x64\FlightPerf.xpl       ← 压缩包根目录的 FlightPerf.xpl
+            FlightPerf-Server.exe        ← 本文件夹里的
+            FlightPerf.Core.dll          ← 本文件夹里的
+            data\simspec.csv             ← 本文件夹里的
+            web\index.html               ← 本文件夹里的
+
+    注意 FlightPerf.xpl 是在 win_x64 子目录里,其余文件在 FlightPerf\ 下。
+
+二、怎么用
+
+    1. 启动 X-Plane
+    2. 菜单 Plugins → FlightPerf → 打开计算面板
+    3. 面板里点「读模拟器」自动填入重量、标高、温度、气压与风
+    4. 想绑快捷键:设置 → 键盘 → 搜索 FlightPerf/toggle_panel
+
+    计算由本机服务完成:服务在 X-Plane 启动时自动拉起,退出时自动关闭,
+    不常驻、不开机自启。
+
+三、不想手动放?
+
+    用 FlightPerf-Setup.exe 安装,勾选「同时安装 X-Plane 座舱插件」,
+    安装程序会把这些文件自动放到位,卸载时也会一起删掉。
+
+四、卸载
+
+    删掉整个 <X-Plane>\Resources\plugins\FlightPerf\ 文件夹即可。

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Boeing 747-8  (GEnx-2B67)
+  数据来源:Boeing 公开机场规划文件、FAA TCDS、公开性能图表
+  四发机型:审定要求 V2 >= 1.10 VSR
+-->
+<Aircraft ident="B747-8" name="Boeing 747-8" manufacturer="Boeing" icao="B748"
+          category="宽体干线(四发)" family="Boeing 747" engine="GEnx-2B67" engines="4"
+          dataSource="Boeing 公开机场规划文件(尚未按原始文件核对)">
+  <Mass oew="220128" mtow="447696" mlw="312072" mzfw="288031" maxFuel="195200" fuelDensity="0.803" />
+  <Cg macM="9.1187" tailArmM="30.49" refPercent="25" note="macM/tailArmM 取自 X-Plane 高保真机模(ToLiss / FlightFactor 等)的 .acf 气动几何:按分段梯形面元算 MAC 与气动中心,力臂 = 平尾气动中心 − 机翼气动中心。A320 系列 MAC 另与 EASA TCDS 4.1935 m 交叉校验,偏差 0.25%。非厂商 AFM 数据。" />
+  <Geometry wingArea="554.00" wingSpan="68.40" />
+  <Aero cd0Clean="0.010207" oswaldE="0.82" clMaxClean="1.48" clMaxCruise="0.64" />
+  <Engine thrustSLS="296000" lapseSlope="0.54" flatRatingC="30" hotDaySlope="0.010"
+          bleedPenaltyPct="0.028" antiIcePenaltyPct="0.010" apuBleedPenaltyPct="0.010" minThrustFraction="0.75" maxFlexTempC="65" />
+  <Autobrakes>
+    <Autobrake name="OFF" decel="0" />
+    <Autobrake name="1" decel="1.0" />
+    <Autobrake name="2" decel="1.5" />
+    <Autobrake name="3" decel="2.0" />
+    <Autobrake name="4" decel="2.5" />
+    <Autobrake name="MAX" decel="3.0" />
+  </Autobrakes>
+  <Reverse fullKt="80" zeroKt="40" />
+  <Limits vmo="340" mmo="0.86" vmcg="118" vmca="122" maxBrakeEnergyJ="1.60e9" maxAltFt="43100" maxCrosswind="35" />
+
+  <Takeoff rotationTime="3.5" vlofOverVr="1.05" groundRollFactor="1.4211" airDistanceFactor="1.4211"
+           spoolDownTime="2.0" brakeMuDry="0.40" brakeMuWet="0.25" brakeMuContaminated="0.12"
+           v1MarginOverVmcg="1.0">
+    <Flaps name="FLAPS 10" clMax="2.00" cd0="0.0500" clGround="0.36" oswaldE="0.78" vfe="230" default="true" note="默认起飞构型" />
+    <Flaps name="FLAPS 20" clMax="2.20" cd0="0.0650" clGround="0.46" oswaldE="0.75" vfe="210" />
+  </Takeoff>
+
+  <Landing vrefOverVsr="1.23" airDistanceFactor="1.00" groundRollFactor="1.8063"
+           touchdownOverVref="0.99" brakeTransition="2.0" spoilerLiftDump="0.85">
+    <Flaps name="FLAPS 25" clMax="2.20" cd0="0.0850" clGround="0.50" oswaldE="0.74" vfe="195" />
+    <Flaps name="FLAPS 30" clMax="2.35" cd0="0.1020" clGround="0.56" oswaldE="0.72" vfe="185" default="true" note="默认着陆构型" />
+  </Landing>
+
+  <Cruise mach="0.855" initialAltFt="34000" maxAltFt="43100" cd0Factor="1.10" sfc="0.0560"
+          climbRocSL="2200" climbRocRefWeight="375000" climbCeilingFt="44000" climbRocExp="0.8" holdIas="240" climbIas="310" climbMach="0.84" climbThrustFactor="0.86" climbSfcFactor="1.06"
+          descentIas="310" descentMach="0.84" descentRate="2400" descentFuelFlow="3800"
+          holdFuelFlow="0" holdAltFt="1500" taxiFuelFlow="2000" apuFuelFlow="350"
+          approachFuel="550" takeoffFuel="420" />
+  <Notes>747 系列最新一代,四台 GEnx-2B67。上层客舱加长,典型三级布局约 410 座。四发构型的 V2 审定系数为 1.10 VSR。</Notes>
+</Aircraft>

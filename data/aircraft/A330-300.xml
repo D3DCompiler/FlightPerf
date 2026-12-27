@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Airbus A330-300  (CF6-80E1A4)
+  数据来源:Airbus 公开技术数据、EASA TCDS、公开性能图表
+-->
+<Aircraft ident="A330-300" name="Airbus A330-300" manufacturer="Airbus" icao="A333"
+          category="宽体干线" family="Airbus A330-300" engine="CF6-80E1A4" engines="2"
+          dataSource="Airbus ACAP A330 (2022) 燃油表 97 530 l = 76 561 kg">
+  <Mass oew="124500" mtow="242000" mlw="187000" mzfw="175000" maxFuel="76561" fuelDensity="0.785" />
+  <Cg macM="7.541" tailArmM="29.343" refPercent="25" note="macM/tailArmM 取自 X-Plane 高保真机模(ToLiss / FlightFactor 等)的 .acf 气动几何:按分段梯形面元算 MAC 与气动中心,力臂 = 平尾气动中心 − 机翼气动中心。A320 系列 MAC 另与 EASA TCDS 4.1935 m 交叉校验,偏差 0.25%。非厂商 AFM 数据。" />
+  <Geometry wingArea="361.60" wingSpan="60.30" />
+  <Aero cd0Clean="0.013838" oswaldE="0.85" clMaxClean="1.52" clMaxCruise="0.66" />
+  <Engine thrustSLS="300000" lapseSlope="0.55" flatRatingC="30" hotDaySlope="0.010"
+          bleedPenaltyPct="0.030" antiIcePenaltyPct="0.010" apuBleedPenaltyPct="0.010" minThrustFraction="0.75" maxFlexTempC="65" />
+  <Autobrakes>
+    <Autobrake name="OFF" decel="0" />
+    <Autobrake name="LO" decel="1.7" />
+    <Autobrake name="MED" decel="2.5" />
+    <Autobrake name="MAX" decel="3.2" />
+  </Autobrakes>
+  <Reverse fullKt="80" zeroKt="40" />
+  <Limits vmo="330" mmo="0.86" vmcg="112" vmca="116" maxBrakeEnergyJ="9.60e8" maxAltFt="41100" maxCrosswind="35" />
+
+  <Takeoff rotationTime="3.0" vlofOverVr="1.05" groundRollFactor="1.2171" airDistanceFactor="1.2171"
+           spoolDownTime="2.0" brakeMuDry="0.40" brakeMuWet="0.25" brakeMuContaminated="0.12"
+           v1MarginOverVmcg="1.0">
+    <Flaps name="CONF 1+F" clMax="2.05" cd0="0.0450" clGround="0.34" oswaldE="0.78" vfe="235" default="true" note="默认起飞构型" />
+    <Flaps name="CONF 2"   clMax="2.20" cd0="0.0545" clGround="0.44" oswaldE="0.76" vfe="215" />
+    <Flaps name="CONF 3"   clMax="2.35" cd0="0.0660" clGround="0.51" oswaldE="0.74" vfe="195" />
+  </Takeoff>
+
+  <Landing vrefOverVsr="1.23" airDistanceFactor="1.00" groundRollFactor="1.7783"
+           touchdownOverVref="0.99" brakeTransition="2.0" spoilerLiftDump="0.85">
+    <Flaps name="CONF 3"    clMax="2.30" cd0="0.0830" clGround="0.51" oswaldE="0.74" vfe="195" />
+    <Flaps name="CONF FULL" clMax="2.45" cd0="0.1020" clGround="0.57" oswaldE="0.72" vfe="180" default="true" note="默认着陆构型" />
+  </Landing>
+
+  <Cruise mach="0.82" initialAltFt="35000" maxAltFt="41100" cd0Factor="1.10" sfc="0.0585"
+          climbRocSL="2400" climbRocRefWeight="205000" climbCeilingFt="43000" climbRocExp="0.78" holdIas="230" climbIas="300" climbMach="0.80" climbThrustFactor="0.86" climbSfcFactor="1.06"
+          descentIas="300" descentMach="0.80" descentRate="2300" descentFuelFlow="2400"
+          holdFuelFlow="0" holdAltFt="1500" taxiFuelFlow="1250" apuFuelFlow="230"
+          approachFuel="360" takeoffFuel="270" />
+  <Notes>双发宽体中远程客机,典型布局 250-300 座。与 A330-200 相比机身加长、航程略短。</Notes>
+</Aircraft>

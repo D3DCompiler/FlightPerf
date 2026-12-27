@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7E3A1B10-0004-4A01-9C01-0A1B2C3D4E04}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>FlightPerf.Setup</RootNamespace>
+    <AssemblyName>FlightPerf-Setup</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <OutputPath>..\..\dist\</OutputPath>
+    <IntermediateOutputPath>..\..\build\obj\Setup\$(Configuration)\</IntermediateOutputPath>
+    <BaseIntermediateOutputPath>..\..\build\obj\Setup\</BaseIntermediateOutputPath>
+    <LangVersion>5</LangVersion>
+    <CodePage>65001</CodePage>
+    <PlatformTarget>x64</PlatformTarget>
+    <WarningLevel>4</WarningLevel>
+    <DebugType Condition=" '$(Configuration)' == 'Debug' ">full</DebugType>
+    <DebugType Condition=" '$(Configuration)' == 'Release' ">none</DebugType>
+    <Optimize Condition=" '$(Configuration)' == 'Release' ">true</Optimize>
+    <NoWarn>1591</NoWarn>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Core">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Drawing">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Windows.Forms">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AssemblyInfo.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="SetupForm.cs" />
+  </ItemGroup>
+  <!--
+    把主程序整个目录作为资源打进安装程序,做成单文件分发。
+    必须在主程序构建之后才能编译本项目(build.ps1 已保证顺序)。
+    LogicalName 决定运行时读到的资源名,程序按 payload/ 前缀解析。
+  -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\build\app\**\*.*">
+      <LogicalName>payload/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <!--
+    X-Plane 座舱插件作为第二份载荷,独立前缀 plugin/。
+    安装时由用户勾选是否安装,装到 <X-Plane>\Resources\plugins\FlightPerf\。
+    注意:插件与主程序共用同一个 FlightPerf.Core.dll,所以这里单独带一份。
+  -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\build\plugin\FlightPerf.xpl">
+      <LogicalName>plugin/win_x64/FlightPerf.xpl</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\..\build\server\FlightPerf-Server.exe">
+      <LogicalName>plugin/FlightPerf-Server.exe</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\..\build\server\FlightPerf.Core.dll">
+      <LogicalName>plugin/FlightPerf.Core.dll</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\..\build\server\data\simspec.csv">
+      <LogicalName>plugin/data/simspec.csv</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\..\build\server\web\index.html">
+      <LogicalName>plugin/web/index.html</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

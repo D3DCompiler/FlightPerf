@@ -1,0 +1,119 @@
+<UserControl x:Class="FlightPerf.App.Views.FleetView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+  <UserControl.Resources>
+    <DataTemplate x:Key="KvTemplate">
+      <Grid Margin="0,2">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" Text="{Binding K}" Style="{StaticResource Label}" />
+        <TextBlock Grid.Column="1" Text="{Binding V}" Style="{StaticResource Value}"
+                   Margin="10,0,0,0" MinWidth="120" />
+      </Grid>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <Grid Margin="14">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="14" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+
+      <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Style="{StaticResource Card}" Margin="0,0,0,12">
+        <StackPanel>
+          <TextBlock Text="机型性能数据" Style="{StaticResource SectionTitle}" />
+          <TextBlock Style="{StaticResource SubTitle}" TextWrapping="Wrap"
+                     Text="以下为内置的机型性能数据库。所有数值取自公开资料(厂家公开技术数据、适航审定数据、公开性能图表)的工程近似,并经过 calibrate.ps1 自动标定,使起飞距离、着陆距离、巡航耗油率与公开数据一致。数据文件位于程序目录 data\aircraft\*.xml,可直接编辑覆盖内嵌数据。" />
+          <TextBlock Style="{StaticResource SubTitle}" Margin="0,6,0,0" TextWrapping="Wrap">
+            <Run Text="数据来源: " Foreground="#8FA3B8" /><Run Text="{Binding DataSourceText, Mode=OneWay}" Foreground="#38BDF8" />
+          </TextBlock>
+        </StackPanel>
+      </Border>
+
+      <StackPanel Grid.Row="1" Grid.Column="0">
+        <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+          <StackPanel>
+            <TextBlock Text="基本规格" Style="{StaticResource SectionTitle}" />
+            <ItemsControl ItemsSource="{Binding SpecRows}" ItemTemplate="{StaticResource KvTemplate}" />
+          </StackPanel>
+        </Border>
+        <Border Style="{StaticResource Card}">
+          <StackPanel>
+            <TextBlock Text="使用限制与建模参数" Style="{StaticResource SectionTitle}" />
+            <ItemsControl ItemsSource="{Binding LimitRows}" ItemTemplate="{StaticResource KvTemplate}" />
+          </StackPanel>
+        </Border>
+      </StackPanel>
+
+      <StackPanel Grid.Row="1" Grid.Column="2">
+        <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+          <StackPanel>
+            <TextBlock Text="襟翼构型参数" Style="{StaticResource SectionTitle}" />
+            <Grid Margin="0,0,0,4">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.6*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Column="0" Text="构型" Style="{StaticResource Label}" />
+              <TextBlock Grid.Column="1" Text="CLmax" Style="{StaticResource Label}" TextAlignment="Right" />
+              <TextBlock Grid.Column="2" Text="CD0" Style="{StaticResource Label}" TextAlignment="Right" />
+              <TextBlock Grid.Column="3" Text="CL地面" Style="{StaticResource Label}" TextAlignment="Right" />
+              <TextBlock Grid.Column="4" Text="VFE" Style="{StaticResource Label}" TextAlignment="Right" />
+            </Grid>
+            <Border Style="{StaticResource HLine}" Margin="0,0,0,4" />
+            <ItemsControl ItemsSource="{Binding FlapRows}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Grid Margin="0,3">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="1.6*" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="{Binding A}" Foreground="{StaticResource FgText}" />
+                    <TextBlock Grid.Column="1" Text="{Binding B}" Style="{StaticResource Value}" />
+                    <TextBlock Grid.Column="2" Text="{Binding C}" Style="{StaticResource Value}" Foreground="{StaticResource FgMuted}" />
+                    <TextBlock Grid.Column="3" Text="{Binding D}" Style="{StaticResource Value}" Foreground="{StaticResource FgMuted}" />
+                    <TextBlock Grid.Column="4" Text="{Binding E}" Style="{StaticResource Value}" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+          <StackPanel>
+            <TextBlock Text="机型说明" Style="{StaticResource SectionTitle}" />
+            <TextBlock Text="{Binding NotesText}" TextWrapping="Wrap" FontSize="12"
+                       Foreground="{StaticResource FgText}" />
+          </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}">
+          <StackPanel>
+            <TextBlock Text="数据文件 (XML)" Style="{StaticResource SectionTitle}" />
+            <TextBox Text="{Binding XmlText, Mode=OneWay}" IsReadOnly="True"
+                     FontFamily="Consolas" FontSize="11" Height="260"
+                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                     AcceptsReturn="True" TextWrapping="NoWrap" />
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </Grid>
+  </ScrollViewer>
+</UserControl>
