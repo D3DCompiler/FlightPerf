@@ -256,52 +256,64 @@ X-Plane插件\                                             插件运行所需的
 
 ```
 D:\k\
-├─ build.ps1                     离线构建脚本(-Test / -Run / -Clean / -Pack)
-├─ calibrate.ps1                 机型数据自动标定脚本
-├─ README.md                     本文件
-├─ docs\
-│  ├─ 数据来源.md                每个数字来自哪里
-│  ├─ 计算方法.md                全部计算公式与数值方法
-│  ├─ 开发日志.md                开发过程、环境约束、缺陷清单、交接说明
-│  └─ 来源\                      官方文件归档(TCDS / ACAP / 机模手册文本)
-├─ tools\                        数据解析与部署脚本
-│  ├─ pdftext.ps1                PDF 文本提取(离线)
-│  ├─ acf_geom.ps1               .acf 机翼几何 -> MAC / 平尾力臂
-│  ├─ install_plugin.ps1         部署到 X-Plane
-│  └─ 使用说明.txt                随免安装包分发
-├─ src\
-│  ├─ FlightPerf.Core\           计算内核(纯 .NET 类库,不依赖 WPF)
-│  │  ├─ Const.cs                物理常数与单位换算常数
-│  │  ├─ MathUtil.cs             插值 / 二分 / 黄金分割 / 格式化
-│  │  ├─ Atmosphere.cs           ISA 标准大气、气压高度、密度高度
-│  │  ├─ Airspeed.cs             指示空速 <-> 真空速
-│  │  ├─ Wind.cs                 风三角解算(跑道航向 + 风向 -> 顶风/侧风分量)
-│  │  ├─ UnitProfile.cs          公制 / 英制显示单位方案
-│  │  ├─ Aero.cs                 推力模型、失速速度、地面段积分、爬升梯度
-│  │  ├─ Aircraft.cs             机型数据模型
-│  │  ├─ AircraftLibrary.cs      机型库装配(内嵌资源 + 外部目录覆盖)
-│  │  ├─ CgEffect.cs             重心 -> 失速速度修正(工程模型)
-│  │  ├─ TakeoffPerformance.cs   起飞性能
-│  │  ├─ LandingPerformance.cs   降落性能
-│  │  ├─ FuelPlanning.cs         燃油 / 航程 / 续航 + 成本指数
-│  │  ├─ XPlaneAcf.cs            X-Plane 机模 .acf 解析
-│  │  └─ SimSpec.cs              机模手册规格覆盖与距离标定
-│  ├─ FlightPerf.App\            WPF 界面
-│  │  ├─ Theme.xaml              深色主题(含 ComboBox / TabControl 等完整模板)
-│  │  ├─ MainWindow.xaml         机型/发动机两级选择、单位切换、选项卡
-│  │  ├─ Views\                  四个模块视图
-│  │  ├─ ViewModels\             视图模型(输入以显示单位保存,计算前换算 SI)
-│  │  └─ Converters\             数值输入双向转换器
-│  ├─ FlightPerf.Server\         本机 HTTP 服务(供座舱面板与网页调用)
-│  │  ├─ Program.cs              极简 HTTP + 计算接口
-│  │  └─ web\index.html          网页版界面
-│  ├─ FlightPerf.Plugin\         X-Plane 插件(XPLM 自绘面板)
-│  ├─ FlightPerf.Resources\      共享资源(simspec.csv)
-│  └─ FlightPerf.Setup\          安装程序
-├─ tests\FlightPerf.Tests\       自研离线测试框架(无 xUnit / NUnit)
-├─ data\aircraft\*.xml           25 个机型数据
-├─ third\SDK\                    X-Plane SDK(仅插件构建用)
-└─ build\  dist\                 构建产物
+├─ build.ps1                      离线构建脚本(-Test / -Run / -Clean / -Pack)
+├─ calibrate.ps1                  机型数据自动标定脚本
+├─ README.md                      本文件
+├─ tools\                         数据解析、论文目录回填与部署脚本
+│  ├─ pdftext.ps1                 PDF 文本提取(离线)
+│  ├─ pdfdraw.ps1                 PDF 页面渲染
+│  ├─ acf_geom.ps1                .acf 机翼几何 -> MAC / 平尾力臂
+│  ├─ acf_batch.ps1               批量 .acf 几何解析
+│  ├─ afl_parse.ps1               .afl 手册解析
+│  ├─ scan_specs.ps1              机模规格扫描
+│  ├─ inventory_models.ps1        机模清单
+│  ├─ eval_candidates.ps1         候选机型评估
+│  ├─ extract_limits.ps1          公开限额提取
+│  ├─ apply_real_limits.ps1       公开限额应用
+│  ├─ gen_new_types.ps1           新机型数据生成
+│  ├─ paper_toc.py                论文目录页码回填
+│  ├─ check_encoding.ps1          文本编码检查
+│  ├─ install_plugin.ps1          部署到 X-Plane
+│  ├─ 使用说明.txt                随免安装包分发
+│  └─ 插件放置方法.txt            插件安装说明
+├─ src\                           源代码
+│  ├─ FlightPerf.Core\            计算内核(纯 .NET 类库,不依赖 WPF)
+│  │  ├─ Const.cs                 物理常数与单位换算常数
+│  │  ├─ MathUtil.cs              插值 / 二分 / 黄金分割 / 格式化
+│  │  ├─ Atmosphere.cs            ISA 标准大气、气压高度、密度高度
+│  │  ├─ Airspeed.cs              指示空速 <-> 真空速
+│  │  ├─ Wind.cs                  风三角解算(跑道航向 + 风向 -> 顶风/侧风分量)
+│  │  ├─ UnitProfile.cs           公制 / 英制显示单位方案
+│  │  ├─ Aero.cs                  推力模型、失速速度、地面段积分、爬升梯度
+│  │  ├─ Aircraft.cs              机型数据模型
+│  │  ├─ AircraftLibrary.cs       机型库装配(内嵌资源 + 外部目录覆盖)
+│  │  ├─ CgEffect.cs              重心 -> 失速速度修正(工程模型)
+│  │  ├─ Autobrake.cs             自动刹车档位与控制律
+│  │  ├─ TakeoffPerformance.cs    起飞性能
+│  │  ├─ LandingPerformance.cs    降落性能
+│  │  ├─ FuelPlanning.cs          燃油 / 航程 / 续航 + 成本指数
+│  │  ├─ ReportFile.cs            结果导出
+│  │  ├─ XPlaneAcf.cs             X-Plane 机模 .acf 解析
+│  │  └─ SimSpec.cs               机模手册规格覆盖与距离标定
+│  ├─ FlightPerf.App\             WPF 界面
+│  │  ├─ Theme.xaml               深色主题(含 ComboBox / TabControl 等完整模板)
+│  │  ├─ MainWindow.xaml          机型/发动机两级选择、单位切换、选项卡
+│  │  ├─ Views\                   四个模块视图与报告导出
+│  │  ├─ ViewModels\              视图模型(输入以显示单位保存,计算前换算 SI)
+│  │  └─ Converters\              数值输入双向转换器
+│  ├─ FlightPerf.Server\          本机 HTTP 服务(供座舱面板与网页调用)
+│  │  ├─ Program.cs               极简 HTTP + 计算接口
+│  │  └─ web\index.html           网页版界面
+│  ├─ FlightPerf.Plugin\          X-Plane 插件(XPLM 自绘面板)
+│  ├─ FlightPerf.Resources\       共享资源(simspec.csv)
+│  └─ FlightPerf.Setup\           安装程序
+├─ data\aircraft\*.xml            25 个机型数据
+├─ third\                         第三方资源
+│  ├─ SDK\                        X-Plane SDK(仅插件构建用)
+│  ├─ avitab-master\              AviTab 参考源码
+│  ├─ avitab.tar.gz               AviTab 归档
+│  └─ XPSDK430.zip                X-Plane SDK 归档
+└─ dist\                          FlightPerf-Setup.exe / FlightPerf.zip
 ```
 
 ## 四、机型数据格式
